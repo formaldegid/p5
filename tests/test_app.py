@@ -127,7 +127,7 @@ class TestDataValidationAndRefactoredLogic:
                 "age": [25, 30, np.nan, 40, 35, 28, np.nan, 50, 45, 33],
                 "almost_empty": [np.nan] * 9 + [1.0],
                 "constant_col": ["same"] * 10,
-                "target": [0, 1, 0, 1, 0, 1, 1, 1, 0, 1],
+                "target": [0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
             }
         )
         df.loc[10] = [np.nan, np.nan, np.nan, np.nan]
