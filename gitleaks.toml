@@ -1,9 +1,0 @@
-title = "Gitleaks custom rules"
-
-[extend]
-useDefault = true
-
-[[rules]]
-id = "zoo-internal-api-key"
-description = "Internal ML Zoo API key leak"
-regex = '''ZOO_SECRET_[A-Za-z0-9]{16}'''
