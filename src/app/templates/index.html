@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="mb-3">Загрузка данных</h3>
+        <p class="text-muted">CSV, Excel или JSON. Сервис сам обработает пропуски,
+        дубликаты, категории и дисбаланс классов.</p>
+        <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+          <div class="mb-3">
+            <input class="form-control" type="file" name="dataset" required>
+          </div>
+          <button class="btn btn-primary">Загрузить</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('demo') }}">Или попробовать демо-набор</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

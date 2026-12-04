@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h5>Датасет</h5>
+        <ul class="list-group list-group-flush small">
+          <li class="list-group-item">Строк: <b>{{ report.n_rows }}</b>, колонок: <b>{{ report.n_cols }}</b></li>
+          <li class="list-group-item">Пропусков: <b>{{ report.missing_total }}</b></li>
+          <li class="list-group-item">Дубликатов: <b>{{ report.duplicates }}</b></li>
+          <li class="list-group-item">Числовых признаков: <b>{{ report.numeric_cols|length }}</b></li>
+          <li class="list-group-item">Категориальных: <b>{{ report.categorical_cols|length }}</b></li>
+        </ul>
+      </div>
+    </div>
+    {% if report.missing %}
+    <div class="card shadow-sm">
+      <div class="card-body small">
+        <h6>Пропуски по колонкам</h6>
+        {% for col, n in report.missing.items() %}
+          <div>{{ col }}: {{ n }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Настройка задачи</h5>
+        <form method="post" action="{{ url_for('configure') }}">
+          <div class="mb-3">
+            <label class="form-label">Целевая колонка (target)</label>
+            <select class="form-select" name="target" required>
+              {% for c in columns %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Тип задачи</label>
+            <select class="form-select" name="task">
+              <option value="">Автоопределение</option>
+              <option value="classification">Классификация</option>
+              <option value="regression">Регрессия</option>
+            </select>
+          </div>
+          <div class="row mb-3">
+            <div class="col">
+              <label class="form-label">Доля теста</label>
+              <input type="number" class="form-control" name="test_size"
+                     value="0.25" min="0.1" max="0.4" step="0.05">
+            </div>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" name="handle_imbalance" checked>
+            <label class="form-check-label">Бороться с дисбалансом классов (оверсэмплинг)</label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="drop_duplicates" checked>
+            <label class="form-check-label">Удалять дубликаты строк</label>
+          </div>
+          <button class="btn btn-primary">Далее: выбор модели</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

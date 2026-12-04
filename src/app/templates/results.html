@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-1">Результаты</h4>
+<p class="text-muted">Целевая: <b>{{ target }}</b> ·
+   тестовая выборка после разбиения ·
+   {% if resampled %}дисбаланс устранён оверсэмплингом тренировочной части{% else %}дисбаланс в пределах нормы{% endif %}</p>
+
+{% if errors %}
+  {% for k, e in errors.items() %}
+    <div class="alert alert-danger">Модель {{ k }} не обучилась: {{ e }}</div>
+  {% endfor %}
+{% endif %}
+
+{% for key, r in results.items() %}
+<div class="card shadow-sm mb-4">
+  <div class="card-header {% if key == best %}bg-success text-white{% endif %}">
+    {{ key }} {% if key == best %}★ лучшая модель{% endif %}
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6">
+        <h6>Метрики</h6>
+        <table class="table table-sm">
+          {% for name, val in r.metrics.items() %}
+          <tr><td>{{ name }}</td><td><b>{{ val }}</b></td></tr>
+          {% endfor %}
+        </table>
+        {% if r.importances %}
+        <h6>Топ признаков</h6>
+        <table class="table table-sm">
+          {% for name, val in r.importances.items() %}
+          <tr><td>{{ name }}</td><td>{{ val }}</td></tr>
+          {% endfor %}
+        </table>
+        {% endif %}
+      </div>
+      <div class="col-md-6 text-center">
+        {% if task == "classification" and r.confusion_matrix_png %}
+          <img class="img-fluid" src="data:image/png;base64,{{ r.confusion_matrix_png }}">
+        {% elif r.regression_scatter_png %}
+          <img class="img-fluid" src="data:image/png;base64,{{ r.regression_scatter_png }}">
+        {% endif %}
+      </div>
+    </div>
+    <a class="btn btn-outline-primary btn-sm"
+       href="{{ url_for('download', model_key=key) }}">Скачать предсказания (CSV)</a>
+  </div>
+</div>
+{% endfor %}
+<a class="btn btn-secondary" href="{{ url_for('setup') }}">Новый эксперимент</a>
+{% endblock %}

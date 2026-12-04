@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Выбор моделей — задача: <b>{{ 'классификация' if task == 'classification' else 'регрессия' }}</b>,
+целевая: <b>{{ cfg.target }}</b></h4>
+<form method="post" action="{{ url_for('train') }}">
+  <div class="row">
+    {% for key, m in models.items() %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="model_keys"
+                   value="{{ key }}" id="m_{{ key }}">
+            <label class="form-check-label fw-bold" for="m_{{ key }}">{{ m.name }}</label>
+          </div>
+          <span class="badge bg-secondary">{{ m.group }}</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card shadow-sm mt-2 mb-3">
+    <div class="card-body">
+      <h6>Параметры нейросети (MLP)</h6>
+      <div class="row g-2">
+        <div class="col-auto">
+          <label class="form-label small">Эпохи</label>
+          <input type="number" class="form-control form-control-sm" name="epochs" value="60" min="5" max="500">
+        </div>
+        <div class="col-auto">
+          <label class="form-label small">Нейронов, слой 1</label>
+          <input type="number" class="form-control form-control-sm" name="hidden1" value="128" min="8">
+        </div>
+        <div class="col-auto">
+          <label class="form-label small">Нейронов, слой 2</label>
+          <input type="number" class="form-control form-control-sm" name="hidden2" value="64" min="4">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-lg">Обучить выбранные модели</button>
+</form>
+{% endblock %}
