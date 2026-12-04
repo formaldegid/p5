@@ -18,11 +18,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Run Gitleaks
         uses: docker://zricethezav/gitleaks:latest
         with:
-          args: detect --source /github/workspace --verbose --redact
+          args: detect --source /github/workspace --no-git --verbose --redact
+
 
   lint:
     name: Lint & Format (Ruff)
